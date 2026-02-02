@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jackie 💕 Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 28px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ddd;
+      position: absolute;
+    }
+
+    #success {
+      display: none;
+      font-size: 22px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Jackie 💖<br>Will you be my Valentine?</h1>
+
+  <button id="yesBtn">Yes 💘</button>
+  <button id="noBtn">No 🙃</button>
+
+  <div id="success">
+    YAY JACKIE!!! 🥰💕<br>
+    I can’t wait to be your Valentine!
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const success = document.getElementById("success");
+
+  // Move NO button away from cursor
+  document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    const btnX = rect.left + rect.width / 2;
+    const btnY = rect.top + rect.height / 2;
+
+    const distance = Math.sqrt(
+      Math.pow(mouseX - btnX, 2) +
+      Math.pow(mouseY - btnY, 2)
+    );
+
+    if (distance < 100) {
+      const newX = Math.random() * (window.innerWidth - rect.width);
+      const newY = Math.random() * (window.innerHeight - rect.height);
+
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    }
+  });
+
+  // YES button action
+  yesBtn.addEventListener("click", () => {
+    success.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
